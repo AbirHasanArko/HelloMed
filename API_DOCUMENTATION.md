@@ -2,6 +2,15 @@
 
 HelloMed primarily uses standard server-side rendering (SSR) via Laravel Blade templates. However, highly interactive features, such as the AI Health Assistant, rely on robust RESTful JSON API endpoints.
 
+## Table of Contents
+- [🤖 AI Health Assistant APIs](#-ai-health-assistant-apis)
+- [📅 Doctor Scheduling APIs](#-doctor-scheduling-apis)
+- [💬 Appointment Chat APIs](#-appointment-chat-apis)
+- [🔔 Notification Polling APIs](#-notification-polling-apis)
+- [💊 Medicine APIs](#-medicine-apis)
+- [🛒 Shopping Cart APIs](#-shopping-cart-apis)
+- [🔒 Security & Authentication](#-security--authentication)
+
 ## 🤖 AI Health Assistant APIs
 
 The AI chat widget communicates with the Laravel backend via the following JSON endpoints. The backend then orchestrates communication with the locally hosted Ollama instance.
@@ -202,7 +211,95 @@ Used by the top navigation bar to periodically poll for unread notifications and
 
 ---
 
+## 💊 Medicine APIs
+
+Used by the frontend to dynamically search and fetch medicine suggestions.
+
+### 1. Search Medicines
+**Endpoint:** `GET /api/medicines/search`  
+**Description:** Performs a search on medicines based on name or group, returning a truncated list of suggestions. Useful for typeahead dropdowns and prescription building.
+
+#### Request Parameters (Query String)
+- `search` *(string, required)* — The search term.
+
+#### Success Response (`200 OK`)
+```json
+[
+  {
+    "id": 1,
+    "name": "Napa Extend",
+    "power": "665 mg",
+    "amount": "10.00",
+    "stock": 50,
+    "group": "Paracetamol"
+  }
+]
+```
+
+---
+
+## 🛒 Shopping Cart APIs
+
+Used by the frontend to asynchronously add, update, and remove medicines from the shopping cart without reloading the page.
+
+### 1. Add to Cart
+**Endpoint:** `POST /api/cart`  
+**Description:** Adds a specified quantity of a medicine to the user's session-based cart.
+
+#### Request Body
+```json
+{
+  "medicine_id": 42,
+  "quantity": 2
+}
+```
+
+#### Success Response (`200 OK`)
+```json
+{
+  "success": true,
+  "message": "Added to cart",
+  "item_count": 5
+}
+```
+
+### 2. Update Cart Item
+**Endpoint:** `PATCH /api/cart/{medicine}`  
+**Description:** Updates the quantity of a specific medicine in the cart.
+
+#### Request Body
+```json
+{
+  "quantity": 3
+}
+```
+
+#### Success Response (`200 OK`)
+```json
+{
+  "success": true,
+  "message": "Cart updated",
+  "item_count": 6
+}
+```
+
+### 3. Remove Cart Item
+**Endpoint:** `DELETE /api/cart/{medicine}`  
+**Description:** Removes a medicine entirely from the cart.
+
+#### Success Response (`200 OK`)
+```json
+{
+  "success": true,
+  "message": "Item removed",
+  "item_count": 3
+}
+```
+
+---
+
 ## 🔒 Security & Authentication
-- **Session-Based:** All API routes currently rely on Laravel's built-in session authentication (cookie-based). 
-- **CSRF Protection:** Every POST/PUT/DELETE request must include the `X-CSRF-TOKEN` header. This is automatically handled if you use Laravel's Axios wrapper or extract the token from the `<meta name="csrf-token">` tag.
-- **Rate Limiting:** Guest usage is heavily throttled (`throttle:60,1`) to prevent abuse and LLM resource exhaustion.
+- **Session-Based:** All API routes currently rely on Laravel's built-in session authentication (`web` middleware group) to maintain authentication state seamlessly between the standard web application and API endpoints. 
+- **CSRF Protection:** Every POST/PUT/DELETE request must include the `X-CSRF-TOKEN` header. This is automatically handled by the globally configured Axios wrapper reading the `<meta name="csrf-token">` tag.
+- **JSON Enforcement:** The API uses a custom `ForceJsonResponse` middleware applied to all routes in `routes/api.php`, which guarantees that errors (validation, unauthenticated, unauthorized) return standard JSON responses rather than HTML redirects.
+- **Rate Limiting:** Usage is throttled (e.g., `throttle:60,1` or `throttle:api`) to prevent abuse.

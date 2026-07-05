@@ -6,7 +6,7 @@
     <p>Review your medicines, update quantity, and place the order.</p>
 
     <div class="card" style="overflow-x:auto;">
-        <table class="table">
+        <table class="table" id="cart-table">
             <thead>
                 <tr>
                     <th>Medicine</th>
@@ -18,11 +18,11 @@
             </thead>
             <tbody>
                 @forelse ($items as $item)
-                    <tr>
+                    <tr data-medicine-id="{{ $item['medicine']->id }}">
                         <td><strong>{{ $item['medicine']->name }}</strong></td>
                         <td>BDT {{ number_format((float) $item['medicine']->price, 2) }}</td>
                         <td>
-                            <form method="POST" action="{{ route('shop.cart.update', $item['medicine']) }}" style="display:flex;gap:6px;align-items:center;">
+                            <form method="POST" action="{{ route('shop.cart.update', $item['medicine']) }}" class="cart-update-form" data-medicine-id="{{ $item['medicine']->id }}" style="display:flex;gap:6px;align-items:center;">
                                 @csrf
                                 @method('PATCH')
                                 <input type="number" name="quantity" min="1" max="{{ $item['medicine']->stock_quantity }}" value="{{ $item['quantity'] }}" style="width:70px;">
@@ -31,7 +31,7 @@
                         </td>
                         <td><span class="price">BDT {{ number_format((float) $item['line_total'], 2) }}</span></td>
                         <td>
-                            <form method="POST" action="{{ route('shop.cart.remove', $item['medicine']) }}">
+                            <form method="POST" action="{{ route('shop.cart.remove', $item['medicine']) }}" class="cart-remove-form" data-medicine-id="{{ $item['medicine']->id }}">
                                 @csrf
                                 @method('DELETE')
                                 <button class="ghost-button" type="submit" style="padding:6px 10px;font-size:12px;color:var(--error-text);">Remove</button>
@@ -49,7 +49,7 @@
         <h3>Checkout</h3>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
             <span style="font-size:13px;color:var(--muted);">Grand total:</span>
-            <span class="price" style="font-size:1.5rem;">BDT {{ number_format((float) $total, 2) }}</span>
+            <span class="price" id="cart-total" style="font-size:1.5rem;">BDT {{ number_format((float) $total, 2) }}</span>
         </div>
         <p class="muted" style="font-size:13px;">If any medicine requires prescription, upload a valid file before placing the order.</p>
         @auth
@@ -128,28 +128,7 @@
                     </label>
                 </div>
 
-                <script>
-                    document.addEventListener('DOMContentLoaded', () => {
-                        const select = document.getElementById('cart-payment-method-select');
-                        const detailsDiv = document.getElementById('cart-mobile-payment-details');
-                        const providerSpan = document.getElementById('cart-payment-provider-name');
-                        
-                        if(select && detailsDiv) {
-                            select.addEventListener('change', () => {
-                                if(select.value === 'bkash' || select.value === 'nagad') {
-                                    detailsDiv.style.display = 'block';
-                                    providerSpan.innerText = select.value === 'bkash' ? 'bKash' : 'Nagad';
-                                } else {
-                                    detailsDiv.style.display = 'none';
-                                }
-                            });
-                            if(select.value === 'bkash' || select.value === 'nagad') {
-                                detailsDiv.style.display = 'block';
-                                providerSpan.innerText = select.value === 'bkash' ? 'bKash' : 'Nagad';
-                            }
-                        }
-                    });
-                </script>
+
                 <label>
                     Notes
                     <textarea name="notes">{{ old('notes') }}</textarea>

@@ -4,7 +4,7 @@
     <section class="section">
         <h1>Create category</h1>
         <div class="card" style="max-width: 500px;">
-            <form method="POST" action="{{ route($routePrefix . '.article-categories.store') }}">
+            <form method="POST" action="{{ route('admin.article-categories.store') }}">
                 @csrf
                 <label>
                     Category Name

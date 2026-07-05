@@ -42,4 +42,23 @@ class MedicineController extends Controller
 
         return view('medicines.show', compact('medicine'));
     }
+
+    public function search(Request $request)
+    {
+        $query = $request->query('query');
+        if (!$query || strlen($query) < 2) {
+            return response()->json([]);
+        }
+
+        $medicines = Medicine::where('is_active', true)
+            ->where(function ($q) use ($query) {
+                $q->where('name', 'like', "%{$query}%")
+                  ->orWhere('medicine_group', 'like', "%{$query}%");
+            })
+            ->select('id', 'name', 'medicine_group', 'price', 'stock_quantity', 'slug', 'amount', 'power')
+            ->limit(10)
+            ->get();
+
+        return response()->json($medicines);
+    }
 }

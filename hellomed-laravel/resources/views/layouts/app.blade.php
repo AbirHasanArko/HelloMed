@@ -1323,8 +1323,9 @@
             border: 2px solid var(--nav-bg);
         }
     </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body data-authenticated="{{ auth()->check() ? '1' : '0' }}">
 
     {{-- ===== MAIN NAV ===== --}}
 
@@ -1378,7 +1379,7 @@
                                     <div class="mega-dropdown-link-text"><span>Visit Departments</span><span class="mega-dropdown-link-desc">Browse all hospital departments</span></div>
                                 </a>
                                 <a href="{{ route('doctors.index') }}" class="mega-dropdown-link">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
                                     <div class="mega-dropdown-link-text"><span>Doctors for Appointments</span><span class="mega-dropdown-link-desc">Find &amp; book a specialist</span></div>
                                 </a>
                                 <a href="{{ route('available-tests.index') }}" class="mega-dropdown-link">
@@ -1386,7 +1387,7 @@
                                     <div class="mega-dropdown-link-text"><span>Diagnostics Services</span><span class="mega-dropdown-link-desc">Lab tests &amp; diagnostics</span></div>
                                 </a>
                                 <a href="{{ route('medicines.index') }}" class="mega-dropdown-link">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4"/><path d="M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><rect width="16" height="5" x="4" y="2" rx="1"/></svg>
                                     <div class="mega-dropdown-link-text"><span>Medicine Shop</span><span class="mega-dropdown-link-desc">Order medicines online</span></div>
                                 </a>
                             </div>
@@ -1497,7 +1498,7 @@
                                             <a href="{{ route('staff.patients.index') }}" class="mega-dropdown-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Patients</a>
                                             <a href="{{ route('admin.doctors.index') }}" class="mega-dropdown-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Doctors</a>
                                             <a href="{{ route('staff.articles.index') }}" class="mega-dropdown-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Articles</a>
-                                            <a href="{{ route('staff.article-categories.index') }}" class="mega-dropdown-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg> Categories</a>
+                                            <a href="{{ route('admin.article-categories.index') }}" class="mega-dropdown-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg> Categories</a>
                                             <a href="{{ route('staff.comments.index') }}" class="mega-dropdown-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Comments</a>
                                             <a href="{{ route('staff.qna.index') }}" class="mega-dropdown-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Q&amp;A</a>
                                         </div>
@@ -1676,9 +1677,9 @@
                     </button>
                     <div class="mobile-nav-acc-body">
                         <a href="{{ route('departments.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6M15 3v18M15 9h6"/></svg> Visit Departments</a>
-                        <a href="{{ route('doctors.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Doctors for Appointments</a>
+                        <a href="{{ route('doctors.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg> Doctors for Appointments</a>
                         <a href="{{ route('available-tests.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v6l-2 3.5a1 1 0 0 0 .85 1.5h10.3A1 1 0 0 0 16 11.5L14 8V2"/><path d="M6 2h8M5 8h14"/></svg> Diagnostics Services</a>
-                        <a href="{{ route('medicines.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H20a2 2 0 0 1 2 2v3"/><circle cx="18" cy="18" r="3"/></svg> Medicine Shop</a>
+                        <a href="{{ route('medicines.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4"/><path d="M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><rect width="16" height="5" x="4" y="2" rx="1"/></svg> Medicine Shop</a>
                     </div>
                 </div>
 
@@ -1752,7 +1753,7 @@
                         <a href="{{ route('staff.patients.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Patients</a>
                         <a href="{{ route('admin.doctors.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Doctors</a>
                         <a href="{{ route('staff.articles.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg> Articles</a>
-                        <a href="{{ route('staff.article-categories.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg> Categories</a>
+                        <a href="{{ route('admin.article-categories.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg> Categories</a>
                         <a href="{{ route('staff.comments.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Comments</a>
                         <a href="{{ route('staff.qna.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Q&amp;A</a>
                         <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="mobile-nav-sub-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button></form>
@@ -1933,7 +1934,7 @@
                             <a href="{{ route('staff.patients.index') }}" class="sf-link">Patients</a>
                             <a href="{{ route('admin.doctors.index') }}" class="sf-link">Doctors</a>
                             <a href="{{ route('staff.articles.index') }}" class="sf-link">Articles</a>
-                            <a href="{{ route('staff.article-categories.index') }}" class="sf-link">Categories</a>
+                            <a href="{{ route('admin.article-categories.index') }}" class="sf-link">Categories</a>
                             <a href="{{ route('staff.qna.index') }}" class="sf-link">Q&amp;A</a>
 
                         @elseif(auth()->user()->isPharmacist())
@@ -2083,7 +2084,6 @@
         }
 
         function toggleTheme() {
-
             const current = document.documentElement.getAttribute('data-theme') || 'light';
             const next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
@@ -2098,122 +2098,8 @@
             }
         })();
 
-        @auth
-        document.addEventListener('DOMContentLoaded', function() {
-            const wrapper = document.getElementById('notificationWrapper');
-            const toggle = document.getElementById('notificationToggle');
-            const dropdown = document.getElementById('notificationDropdown');
-            const badge = document.getElementById('notificationBadge');
-            const list = document.getElementById('notificationList');
-            const markAllBtn = document.getElementById('markAllReadBtn');
-            let unreadCount = 0;
-
-            toggle.addEventListener('click', () => {
-                dropdown.classList.toggle('active');
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!wrapper.contains(e.target)) {
-                    dropdown.classList.remove('active');
-                }
-            });
-
-            function timeSince(dateStr) {
-                const date = new Date(dateStr);
-                const seconds = Math.floor((new Date() - date) / 1000);
-                let interval = seconds / 31536000;
-                if (interval > 1) return Math.floor(interval) + " years ago";
-                interval = seconds / 2592000;
-                if (interval > 1) return Math.floor(interval) + " months ago";
-                interval = seconds / 86400;
-                if (interval > 1) return Math.floor(interval) + " days ago";
-                interval = seconds / 3600;
-                if (interval > 1) return Math.floor(interval) + " hours ago";
-                interval = seconds / 60;
-                if (interval > 1) return Math.floor(interval) + " minutes ago";
-                return Math.floor(seconds) + " seconds ago";
-            }
-
-            function renderNotifications(notifications) {
-                if (notifications.length === 0) {
-                    list.innerHTML = '<div class="notification-empty">No notifications yet.</div>';
-                    markAllBtn.style.display = 'none';
-                    return;
-                }
-                
-                let html = '';
-                notifications.forEach(n => {
-                    const data = n.data;
-                    const isUnread = n.read_at === null;
-                    html += `
-                        <div class="notification-item ${isUnread ? 'unread' : ''}" data-id="${n.id}" data-url="${data.action_url || ''}">
-                            <div class="notification-indicator ${data.level || 'normal'}"></div>
-                            <div class="notification-content">
-                                <div class="notification-title">${data.title || 'Notification'}</div>
-                                <div class="notification-message">${data.message || ''}</div>
-                                <span class="notification-time">${timeSince(n.created_at)}</span>
-                            </div>
-                        </div>
-                    `;
-                });
-                list.innerHTML = html;
-                
-                document.querySelectorAll('.notification-item').forEach(item => {
-                    item.addEventListener('click', async function(e) {
-                        const id = this.getAttribute('data-id');
-                        const url = this.getAttribute('data-url');
-                        if (this.classList.contains('unread')) {
-                            await fetch(`/api/notifications/${id}/read`, {
-                                method: 'POST',
-                                headers: {
-                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                                    'Content-Type': 'application/json'
-                                }
-                            });
-                        }
-                        if (url) {
-                            window.location.href = url;
-                        }
-                    });
-                });
-            }
-
-            function fetchNotifications() {
-                fetch('/api/notifications', {
-                    headers: { 'Accept': 'application/json' }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    unreadCount = data.unread_count;
-                    if (unreadCount > 0) {
-                        badge.innerText = unreadCount > 99 ? '99+' : unreadCount;
-                        badge.style.display = 'grid';
-                        markAllBtn.style.display = 'block';
-                    } else {
-                        badge.style.display = 'none';
-                        markAllBtn.style.display = 'none';
-                    }
-                    renderNotifications(data.notifications);
-                })
-                .catch(err => console.error(err));
-            }
-
-            markAllBtn.addEventListener('click', () => {
-                fetch('/api/notifications/read-all', {
-                    method: 'POST',
-                    headers: {
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                        'Content-Type': 'application/json'
-                    }
-                }).then(() => fetchNotifications());
-            });
-
-            // Initial fetch
-            fetchNotifications();
-            // Poll every 60 seconds
-            setInterval(fetchNotifications, 60000);
-        });
-        @endauth
+        // Notification polling is handled by resources/js/modules/notifications.js
+        // which is loaded via the Vite directive in the <head>.
 
         // === Scroll Fade-In Observer ===
         document.addEventListener('DOMContentLoaded', function() {

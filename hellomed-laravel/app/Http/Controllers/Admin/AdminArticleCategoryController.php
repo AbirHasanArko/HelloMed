@@ -18,15 +18,12 @@ class AdminArticleCategoryController extends Controller
             ->orderBy('name')
             ->paginate(15);
             
-        $routePrefix = auth()->user()?->role === 'staff' ? 'staff' : 'admin';
-
-        return view('admin.article_categories.index', compact('categories', 'routePrefix'));
+        return view('admin.article_categories.index', compact('categories'));
     }
 
     public function create(): View
     {
-        $routePrefix = auth()->user()?->role === 'staff' ? 'staff' : 'admin';
-        return view('admin.article_categories.create', compact('routePrefix'));
+        return view('admin.article_categories.create');
     }
 
     public function store(Request $request): RedirectResponse
@@ -43,15 +40,13 @@ class AdminArticleCategoryController extends Controller
             'is_active' => $request->has('is_active'),
         ]);
 
-        $routePrefix = auth()->user()?->role === 'staff' ? 'staff' : 'admin';
-        return redirect()->route($routePrefix . '.article-categories.index')
+        return redirect()->route('admin.article-categories.index')
             ->with('success', 'Article category created successfully.');
     }
 
     public function edit(ArticleCategory $articleCategory): View
     {
-        $routePrefix = auth()->user()?->role === 'staff' ? 'staff' : 'admin';
-        return view('admin.article_categories.edit', compact('articleCategory', 'routePrefix'));
+        return view('admin.article_categories.edit', compact('articleCategory'));
     }
 
     public function update(Request $request, ArticleCategory $articleCategory): RedirectResponse
@@ -68,23 +63,20 @@ class AdminArticleCategoryController extends Controller
             'is_active' => $request->has('is_active'),
         ]);
 
-        $routePrefix = auth()->user()?->role === 'staff' ? 'staff' : 'admin';
-        return redirect()->route($routePrefix . '.article-categories.index')
+        return redirect()->route('admin.article-categories.index')
             ->with('success', 'Article category updated successfully.');
     }
 
     public function destroy(ArticleCategory $articleCategory): RedirectResponse
     {
-        $routePrefix = auth()->user()?->role === 'staff' ? 'staff' : 'admin';
-        
         if ($articleCategory->articles()->exists()) {
-            return redirect()->route($routePrefix . '.article-categories.index')
+            return redirect()->route('admin.article-categories.index')
                 ->with('error', 'Cannot delete category with associated articles.');
         }
 
         $articleCategory->delete();
 
-        return redirect()->route($routePrefix . '.article-categories.index')
+        return redirect()->route('admin.article-categories.index')
             ->with('success', 'Article category deleted successfully.');
     }
 }

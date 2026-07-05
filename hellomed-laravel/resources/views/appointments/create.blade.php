@@ -105,28 +105,7 @@
                         </label>
                     </div>
 
-                    <script>
-                        document.addEventListener('DOMContentLoaded', () => {
-                            const select = document.getElementById('payment-method-select');
-                            const detailsDiv = document.getElementById('mobile-payment-details');
-                            const providerSpan = document.getElementById('payment-provider-name');
-                            
-                            if(select && detailsDiv) {
-                                select.addEventListener('change', () => {
-                                    if(select.value === 'bkash' || select.value === 'nagad') {
-                                        detailsDiv.style.display = 'block';
-                                        providerSpan.innerText = select.value === 'bkash' ? 'bKash' : 'Nagad';
-                                    } else {
-                                        detailsDiv.style.display = 'none';
-                                    }
-                                });
-                                // Trigger on load
-                                if(select.value === 'bkash' || select.value === 'nagad') {
-                                    providerSpan.innerText = select.value === 'bkash' ? 'bKash' : 'Nagad';
-                                }
-                            }
-                        });
-                    </script>
+
                     <label>
                         Reason for visit
                         <textarea name="reason" required>{{ old('reason') }}</textarea>

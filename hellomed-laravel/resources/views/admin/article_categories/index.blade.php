@@ -7,7 +7,7 @@
                 <h1>Article Categories</h1>
                 <p>Manage the categories for hospital articles and health content.</p>
             </div>
-            <a class="button" href="{{ route($routePrefix . '.article-categories.create') }}">New category</a>
+            <a class="button" href="{{ route('admin.article-categories.create') }}">New category</a>
         </div>
 
         <div class="card">
@@ -22,9 +22,9 @@
                         {{ $category->description ?: 'No description provided.' }}
                     </p>
                     <div class="pill-row">
-                        <a class="ghost-button" href="{{ route($routePrefix . '.article-categories.edit', $category) }}">Edit</a>
+                        <a class="ghost-button" href="{{ route('admin.article-categories.edit', $category) }}">Edit</a>
                         @if ($category->articles_count === 0)
-                            <form method="POST" action="{{ route($routePrefix . '.article-categories.destroy', $category) }}" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                            <form method="POST" action="{{ route('admin.article-categories.destroy', $category) }}" onsubmit="return confirm('Are you sure you want to delete this category?');">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="ghost-button" style="color: var(--error-text); border-color: var(--error-border);">Delete</button>

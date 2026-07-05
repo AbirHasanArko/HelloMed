@@ -4,7 +4,7 @@
     <section class="section">
         <h1>Edit category</h1>
         <div class="card" style="max-width: 500px;">
-            <form method="POST" action="{{ route($routePrefix . '.article-categories.update', $articleCategory) }}">
+            <form method="POST" action="{{ route('admin.article-categories.update', $articleCategory) }}">
                 @csrf
                 @method('PUT')
                 <label>

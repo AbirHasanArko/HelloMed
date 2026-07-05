@@ -67,7 +67,7 @@ trait Searchable
             }
 
             // Handle date ranges if value is an array ['start' => '...', 'end' => '...']
-            if (is_array($value) && (isset($value['start']) || isset($value['end']))) {
+            if (is_array($value) && (array_key_exists('start', $value) || array_key_exists('end', $value))) {
                 if (!empty($value['start'])) {
                     $query->whereDate($key, '>=', $value['start']);
                 }

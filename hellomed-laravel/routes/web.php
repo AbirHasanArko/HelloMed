@@ -45,7 +45,6 @@ use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
 use App\Http\Controllers\Staff\ContactMessageController as StaffContactMessageController;
 use App\Http\Controllers\Staff\LabTestController as StaffLabTestController;
 use App\Http\Controllers\LabTestDownloadController;
-use App\Http\Controllers\Frontend\AiChatController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -67,14 +66,14 @@ Route::post('/appointments', [AppointmentController::class, 'store'])->middlewar
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('auth')->name('contact.store');
 Route::get('/shop/cart', [MedicineCartController::class, 'index'])->name('shop.cart');
-Route::post('/shop/cart/{medicine}', [MedicineCartController::class, 'add'])->name('shop.cart.add');
-Route::patch('/shop/cart/{medicine}', [MedicineCartController::class, 'update'])->name('shop.cart.update');
-Route::delete('/shop/cart/{medicine}', [MedicineCartController::class, 'remove'])->name('shop.cart.remove');
+Route::post('/shop/cart/{medicine}', [MedicineCartController::class, 'add'])->middleware('auth')->name('shop.cart.add');
+Route::patch('/shop/cart/{medicine}', [MedicineCartController::class, 'update'])->middleware('auth')->name('shop.cart.update');
+Route::delete('/shop/cart/{medicine}', [MedicineCartController::class, 'remove'])->middleware('auth')->name('shop.cart.remove');
 
 Route::get('/ambulance', [\App\Http\Controllers\Frontend\AmbulanceController::class, 'create'])->name('ambulance.create');
 Route::post('/ambulance', [\App\Http\Controllers\Frontend\AmbulanceController::class, 'store'])->name('ambulance.store');
 
-Route::get('/api/doctors/{doctor}/schedule', [\App\Http\Controllers\Api\DoctorScheduleController::class, 'show'])->name('api.doctors.schedule');
+// Doctor schedule API — moved to routes/api.php
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -87,93 +86,67 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::get('/settings/profile', [ProfileController::class, 'edit'])->middleware('auth')->name('settings.profile');
 Route::patch('/settings/profile', [ProfileController::class, 'update'])->middleware('auth')->name('settings.profile.update');
 Route::post('/shop/checkout', [MedicineCartController::class, 'checkout'])->middleware('auth')->name('shop.checkout');
-Route::get('/my/appointments', [PatientDashboardController::class, 'index'])
-    ->middleware('auth')
-    ->name('patient.appointments');
-Route::get('/my/appointments/{appointment}', [PatientDashboardController::class, 'show'])
-    ->middleware('auth')
-    ->name('patient.appointments.show');
-Route::get('/my/appointments/{appointment}/prescription-pdf', PatientAppointmentPrescriptionPdfController::class)
-    ->middleware('auth')
-    ->name('patient.appointments.prescription-pdf');
-Route::get('/my/appointments/{appointment}/buy-all-medicines', [PrescriptionCartController::class, 'addAll'])
-    ->middleware('auth')
-    ->name('patient.appointments.buy-all-medicines');
-Route::patch('/my/appointments/{appointment}', [PatientDashboardController::class, 'update'])
-    ->middleware('auth')
-    ->name('patient.appointments.update');
-Route::get('/my/profile', [PatientDashboardController::class, 'profile'])
-    ->middleware('auth')
-    ->name('patient.profile');
-Route::patch('/my/profile', [PatientDashboardController::class, 'updateProfile'])
-    ->middleware('auth')
-    ->name('patient.profile.update');
-Route::get('/my/records', [PatientRecordController::class, 'index'])
-    ->middleware('auth')
-    ->name('patient.records');
-Route::post('/doctors/{doctor:slug}/reviews', [DoctorReviewController::class, 'store'])
-    ->middleware('auth')
-    ->name('doctors.reviews.store');
-Route::post('/articles/{article}/comments', [ArticleCommentController::class, 'store'])
-    ->middleware('auth')
-    ->name('articles.comments.store');
-Route::post('/qna', [QnaController::class, 'storeQuestion'])
-    ->middleware('auth')
-    ->name('qna.store');
-Route::post('/qna/{question}/answers', [QnaController::class, 'storeAnswer'])
-    ->middleware('auth')
-    ->name('qna.answers.store');
-Route::post('/appointments/{appointment}/chat', [AppointmentChatController::class, 'store'])
-    ->middleware('auth')
-    ->name('appointments.chat.store');
-Route::get('/appointments/{appointment}/chat/messages', [AppointmentChatController::class, 'index'])
-    ->middleware('auth')
-    ->name('appointments.chat.messages');
-Route::post('/appointments/{appointment}/chat/read', [AppointmentChatController::class, 'markRead'])
-    ->middleware('auth')
-    ->name('appointments.chat.read');
-Route::get('/my/medicine-orders', [PatientMedicineOrderController::class, 'index'])
-    ->middleware('auth')
-    ->name('patient.medicine-orders');
-Route::get('/my/medicine-orders/{order}', [PatientMedicineOrderController::class, 'show'])
-    ->middleware('auth')
-    ->name('patient.medicine-orders.show');
-Route::get('/my/medicine-orders/{order}/invoice', PatientMedicineInvoiceController::class)
-    ->middleware('auth')
-    ->name('patient.medicine-orders.invoice');
-Route::get('/shop/payments/{order}/{provider}', [MedicinePaymentController::class, 'start'])
-    ->middleware('auth')
-    ->name('shop.payments.start');
-Route::get('/shop/payments/{order}/{provider}/callback/{status}', [MedicinePaymentController::class, 'callback'])
-    ->middleware('auth')
-    ->name('shop.payments.callback');
-Route::get('/diagnostic-services/{labTest}/download', LabTestDownloadController::class)
-    ->middleware(['auth'])
-    ->name('diagnostic-services.download');
+// ── Patient-only routes ────────────────────────────────────────────────────
+Route::middleware(['auth', 'role:patient'])->group(function (): void {
+    Route::get('/my/appointments', [PatientDashboardController::class, 'index'])
+        ->name('patient.appointments');
+    Route::get('/my/appointments/{appointment}', [PatientDashboardController::class, 'show'])
+        ->name('patient.appointments.show');
+    Route::get('/my/appointments/{appointment}/prescription-pdf', PatientAppointmentPrescriptionPdfController::class)
+        ->name('patient.appointments.prescription-pdf');
+    Route::get('/my/appointments/{appointment}/buy-all-medicines', [PrescriptionCartController::class, 'addAll'])
+        ->name('patient.appointments.buy-all-medicines');
+    Route::patch('/my/appointments/{appointment}', [PatientDashboardController::class, 'update'])
+        ->name('patient.appointments.update');
+    Route::get('/my/profile', [PatientDashboardController::class, 'profile'])
+        ->name('patient.profile');
+    Route::patch('/my/profile', [PatientDashboardController::class, 'updateProfile'])
+        ->name('patient.profile.update');
+    Route::get('/my/records', [PatientRecordController::class, 'index'])
+        ->name('patient.records');
+    Route::get('/my/medicine-orders', [PatientMedicineOrderController::class, 'index'])
+        ->name('patient.medicine-orders');
+    Route::get('/my/medicine-orders/{order}', [PatientMedicineOrderController::class, 'show'])
+        ->name('patient.medicine-orders.show');
+    Route::get('/my/medicine-orders/{order}/invoice', PatientMedicineInvoiceController::class)
+        ->name('patient.medicine-orders.invoice');
+    Route::get('/shop/payments/{order}/{provider}', [MedicinePaymentController::class, 'start'])
+        ->name('shop.payments.start');
+    Route::get('/shop/payments/{order}/{provider}/callback/{status}', [MedicinePaymentController::class, 'callback'])
+        ->name('shop.payments.callback');
+    Route::post('/doctors/{doctor:slug}/reviews', [DoctorReviewController::class, 'store'])
+        ->name('doctors.reviews.store');
+});
 
-Route::get('/analytics', [AnalyticsController::class, 'index'])->middleware('auth')->name('analytics.index');
-Route::get('/analytics/export', [AnalyticsController::class, 'export'])->middleware('auth')->name('analytics.export');
-Route::patch('/analytics/payouts/{payout}/confirm', [AnalyticsController::class, 'confirmPayout'])->middleware('auth')->name('analytics.payouts.confirm');
+// ── Auth-only routes (any authenticated role) ──────────────────────────────
+Route::middleware('auth')->group(function (): void {
+    Route::post('/articles/{article}/comments', [ArticleCommentController::class, 'store'])
+        ->name('articles.comments.store');
+    Route::post('/qna', [QnaController::class, 'storeQuestion'])
+        ->name('qna.store');
+    Route::post('/qna/{question}/answers', [QnaController::class, 'storeAnswer'])
+        ->name('qna.answers.store');
+    Route::post('/appointments/{appointment}/chat', [AppointmentChatController::class, 'store'])
+        ->name('appointments.chat.store');
+    Route::get('/appointments/{appointment}/chat/messages', [AppointmentChatController::class, 'index'])
+        ->name('appointments.chat.messages');
+    Route::post('/appointments/{appointment}/chat/read', [AppointmentChatController::class, 'markRead'])
+        ->name('appointments.chat.read');
+    Route::get('/diagnostic-services/{labTest}/download', LabTestDownloadController::class)
+        ->name('diagnostic-services.download');
+});
 
-Route::prefix('api/notifications')
-    ->name('api.notifications.')
-    ->middleware('auth')
-    ->group(function (): void {
-        Route::get('/', [\App\Http\Controllers\Api\NotificationController::class, 'index'])->name('index');
-        Route::post('/read-all', [\App\Http\Controllers\Api\NotificationController::class, 'readAll'])->name('read-all');
-        Route::post('/{id}/read', [\App\Http\Controllers\Api\NotificationController::class, 'read'])->name('read');
-    });
+// ── Analytics (doctors, staff, admin only) ─────────────────────────────────
+Route::middleware(['auth', 'role:doctor,admin,staff'])->group(function (): void {
+    Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+    Route::get('/analytics/export', [AnalyticsController::class, 'export'])->name('analytics.export');
+    Route::patch('/analytics/payouts/{payout}/confirm', [AnalyticsController::class, 'confirmPayout'])->name('analytics.payouts.confirm');
+});
 
-// ── AI Health Assistant API ─────────────────────────────────────────────────
-// No auth required — guests can also chat with the AI
-Route::prefix('api/ai')
-    ->name('ai.')
-    ->group(function (): void {
-        Route::post('/chat', [AiChatController::class, 'chat'])->name('chat');
-        Route::get('/chat/status', [AiChatController::class, 'status'])->name('chat.status');
-        Route::post('/chat/feedback', [AiChatController::class, 'feedback'])
-            ->name('chat.feedback');
-    });
+// ── API routes moved to routes/api.php ────────────────────────────────────
+// Notifications, AI chat, doctor schedule, and cart API are all defined
+// in routes/api.php and served under the /api prefix with the API
+// middleware group (ForceJsonResponse + throttling).
 
 Route::prefix('pharmacist')
     ->name('pharmacist.')

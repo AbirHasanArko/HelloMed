@@ -9,7 +9,7 @@
             search-placeholder="Search appointments by patient name, phone, email, doctor name..." 
             :filters="[
                 'status' => ['pending' => 'Pending', 'confirmed' => 'Confirmed', 'completed' => 'Completed', 'cancelled' => 'Cancelled'],
-                'appointment_date' => 'date_range'
+                'scheduled_for' => 'date_range'
             ]" 
         />
 

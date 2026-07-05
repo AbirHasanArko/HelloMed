@@ -287,9 +287,11 @@
                 <a href="{{ route('patient.appointments.buy-all-medicines', $appointment) }}" style="color: #0d9488; text-decoration: underline;">Order from HelloMed Pharmacy</a>
             </div>
         </div>
-    @elseif ($appointment->prescription_medicines)
+    @endif
+    
+    @if ($appointment->prescription_medicines)
         <div class="section">
-            <div class="section-title">Medicines & Dosage</div>
+            <div class="section-title">Extra Medicine Notes</div>
             <div class="box">{{ $appointment->prescription_medicines }}</div>
         </div>
     @endif

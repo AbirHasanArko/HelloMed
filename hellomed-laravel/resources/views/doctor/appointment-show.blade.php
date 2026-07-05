@@ -155,27 +155,7 @@
                 return;
             }
 
-            const medicines = @json($medicinesForJs);
-
-            const existingItems = @json($existingPrescriptionItemsForJs);
-
-            const medicineOptions = medicines.map((medicine) => {
-                const hint = [medicine.power, medicine.amount].filter(Boolean).join(' · ');
-                return `<option value="${medicine.id}">${medicine.name}${hint ? ` (${hint})` : ''}</option>`;
-            }).join('');
-
-            const medicineLookupOptions = medicines.map((medicine) => {
-                const hint = [medicine.power, medicine.amount].filter(Boolean).join(' · ');
-                const label = `${medicine.name}${hint ? ` (${hint})` : ''}`;
-                return `<option value="${label}" data-id="${medicine.id}" data-name="${medicine.name}" data-amount="${medicine.amount || ''}"></option>`;
-            }).join('');
-
-            const lookupListId = 'medicine-lookup-list';
-            const lookupList = document.createElement('datalist');
-            lookupList.id = lookupListId;
-            lookupList.innerHTML = medicineLookupOptions;
-            document.body.appendChild(lookupList);
-
+            const existingItems = @json($existingPrescriptionItemsForJs ?? []);
             let index = 0;
 
             const buildItemRow = (item = {}) => {
@@ -187,20 +167,17 @@
 
                 row.innerHTML = `
                     <div class="grid cols-2">
-                        <label>
-                            Search medicine (typeahead)
-                            <input type="text" name="prescription_items[${currentIndex}][medicine_lookup]" list="${lookupListId}" placeholder="Type medicine name">
-                        </label>
-                        <label>
-                            Select medicine from shop (optional)
-                            <select name="prescription_items[${currentIndex}][medicine_id]">
-                                <option value="">Custom / not in list</option>
-                                ${medicineOptions}
-                            </select>
-                        </label>
-                        <label>
-                            Medicine name
-                            <input type="text" name="prescription_items[${currentIndex}][medicine_name]">
+                        <div style="position: relative; grid-column: span 2;" class="autocomplete-wrapper" id="med-search-wrapper-${currentIndex}">
+                            <label style="display:block; margin-bottom:8px; font-weight:600;">Search & Select Medicine (Shop Catalog)</label>
+                            <input type="text" class="input med-search-input" style="width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--input-bg); color: var(--text);" id="med-input-${currentIndex}" placeholder="Search medicine by name or generic name..." autocomplete="off">
+                            <input type="hidden" name="prescription_items[${currentIndex}][medicine_id]" id="med-id-${currentIndex}">
+                            <div class="autocomplete-dropdown" id="med-dropdown-${currentIndex}" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface-raised, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: 8px; margin-top: 4px; box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1)); z-index: 50; max-height: 250px; overflow-y: auto;">
+                                <div class="autocomplete-results"></div>
+                            </div>
+                        </div>
+                        <label style="position: relative;">
+                            Medicine name <span id="med-link-badge-${currentIndex}" style="display:none; font-size:12px; color:var(--success-color); font-weight:bold; margin-left:8px; background: rgba(16, 185, 129, 0.1); padding: 2px 6px; border-radius: 4px;">✓ Linked for Patient to Buy</span>
+                            <input type="text" name="prescription_items[${currentIndex}][medicine_name]" id="med-name-${currentIndex}">
                         </label>
                         <label>
                             Amount
@@ -214,24 +191,25 @@
                             Intake time
                             <input type="text" name="prescription_items[${currentIndex}][intake_time]" placeholder="After meal / Before sleep">
                         </label>
-                        <label>
+                        <label style="grid-column: span 2;">
                             Instructions
                             <input type="text" name="prescription_items[${currentIndex}][instructions]" placeholder="With water">
                         </label>
                     </div>
-                    <button class="ghost-button remove-item" type="button">Remove</button>
+                    <button class="ghost-button remove-item" type="button" style="margin-top: 12px; color: var(--error-text);">Remove</button>
                 `;
 
-                const selectEl = row.querySelector(`select[name="prescription_items[${currentIndex}][medicine_id]"]`);
-                const lookupEl = row.querySelector(`input[name="prescription_items[${currentIndex}][medicine_lookup]"]`);
-                const nameEl = row.querySelector(`input[name="prescription_items[${currentIndex}][medicine_name]"]`);
+                const idEl = row.querySelector(`#med-id-${currentIndex}`);
+                const nameEl = row.querySelector(`#med-name-${currentIndex}`);
                 const amountEl = row.querySelector(`input[name="prescription_items[${currentIndex}][amount]"]`);
                 const dosageEl = row.querySelector(`input[name="prescription_items[${currentIndex}][dosage]"]`);
                 const intakeEl = row.querySelector(`input[name="prescription_items[${currentIndex}][intake_time]"]`);
                 const notesEl = row.querySelector(`input[name="prescription_items[${currentIndex}][instructions]"]`);
 
                 if (item.medicine_id) {
-                    selectEl.value = String(item.medicine_id);
+                    idEl.value = String(item.medicine_id);
+                    const badge = row.querySelector(`#med-link-badge-${currentIndex}`);
+                    if (badge) badge.style.display = 'inline-block';
                 }
                 nameEl.value = item.medicine_name || '';
                 amountEl.value = item.amount || '';
@@ -239,42 +217,73 @@
                 intakeEl.value = item.intake_time || '';
                 notesEl.value = item.instructions || '';
 
-                if (item.medicine_name) {
-                    lookupEl.value = item.medicine_name;
-                }
-
-                selectEl.addEventListener('change', () => {
-                    const selected = medicines.find((medicine) => String(medicine.id) === String(selectEl.value));
-                    if (!selected) {
-                        return;
-                    }
-                    if (!nameEl.value.trim()) {
-                        nameEl.value = selected.name;
-                    }
-                    if (!amountEl.value.trim() && selected.amount) {
-                        amountEl.value = selected.amount;
-                    }
-                    lookupEl.value = selected.name;
+                nameEl.addEventListener('input', () => {
+                    idEl.value = '';
+                    const badge = row.querySelector(`#med-link-badge-${currentIndex}`);
+                    if (badge) badge.style.display = 'none';
                 });
 
-                lookupEl.addEventListener('change', () => {
-                    const optionEl = Array.from(lookupList.options).find((option) => option.value === lookupEl.value);
-                    if (!optionEl) {
+                const searchInput = row.querySelector(`#med-input-${currentIndex}`);
+                const dropdown = row.querySelector(`#med-dropdown-${currentIndex}`);
+                const results = dropdown.querySelector('.autocomplete-results');
+                let timer;
+
+                searchInput.addEventListener('input', function() {
+                    clearTimeout(timer);
+                    const query = this.value.trim();
+                    if (query.length < 2) {
+                        dropdown.style.display = 'none';
                         return;
                     }
+                    timer = setTimeout(() => {
+                        fetch(`/api/medicines/search?query=${encodeURIComponent(query)}`, {
+                            headers: { 'Accept': 'application/json' }
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            results.innerHTML = '';
+                            if (data.length === 0) {
+                                results.innerHTML = '<div style="padding: 12px 16px; color: var(--muted);">No matches found.</div>';
+                            } else {
+                                data.forEach(med => {
+                                    const div = document.createElement('div');
+                                    div.className = 'autocomplete-item';
+                                    div.style.cssText = 'padding: 12px 16px; cursor: pointer; border-bottom: 1px solid var(--border-light);';
+                                    let stockLabel = med.stock_quantity > 0 ? `<span style="color:var(--success-color);">In Stock: ${med.stock_quantity}</span>` : `<span style="color:var(--error-text);">Out of Stock</span>`;
+                                    div.innerHTML = `
+                                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                                            <strong>${med.name}</strong>
+                                            <strong>BDT ${med.price}</strong>
+                                        </div>
+                                        <div style="font-size: 12px; color: var(--muted); margin-top:4px; display:flex; justify-content:space-between;">
+                                            <span>${med.medicine_group || 'N/A'}</span>
+                                            ${stockLabel}
+                                        </div>
+                                    `;
+                                    div.addEventListener('click', () => {
+                                        idEl.value = med.id;
+                                        nameEl.value = med.name;
+                                        if (!amountEl.value.trim() && med.amount) {
+                                            amountEl.value = med.amount;
+                                        }
+                                        searchInput.value = '';
+                                        dropdown.style.display = 'none';
+                                        const badge = row.querySelector(`#med-link-badge-${currentIndex}`);
+                                        if (badge) badge.style.display = 'inline-block';
+                                    });
+                                    div.addEventListener('mouseover', () => div.style.background = 'var(--surface-hover)');
+                                    div.addEventListener('mouseout', () => div.style.background = '');
+                                    results.appendChild(div);
+                                });
+                            }
+                            dropdown.style.display = 'block';
+                        });
+                    }, 300);
+                });
 
-                    const medicineId = optionEl.getAttribute('data-id');
-                    const medicineName = optionEl.getAttribute('data-name');
-                    const medicineAmount = optionEl.getAttribute('data-amount');
-
-                    if (medicineId) {
-                        selectEl.value = medicineId;
-                    }
-                    if (medicineName) {
-                        nameEl.value = medicineName;
-                    }
-                    if (!amountEl.value.trim() && medicineAmount) {
-                        amountEl.value = medicineAmount;
+                document.addEventListener('click', (e) => {
+                    if (!row.querySelector(`#med-search-wrapper-${currentIndex}`).contains(e.target)) {
+                        dropdown.style.display = 'none';
                     }
                 });
 

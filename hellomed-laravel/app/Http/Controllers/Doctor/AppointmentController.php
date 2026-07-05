@@ -183,7 +183,7 @@ class AppointmentController extends Controller
             $appointment->update([
                 'doctor_prescription' => $composed,
                 'prescription_diagnosis' => $validated['prescription_diagnosis'],
-                'prescription_medicines' => $medicinesText,
+                'prescription_medicines' => $validated['prescription_medicines'] ?? null,
                 'prescription_advice' => $validated['prescription_advice'],
                 'prescription_safety_notes' => $safetyNotes !== '' ? $safetyNotes : null,
                 'prescription_follow_up_date' => $validated['prescription_follow_up_date'] ?? null,
