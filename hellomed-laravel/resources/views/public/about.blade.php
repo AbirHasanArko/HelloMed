@@ -52,7 +52,7 @@
     </section>
 
     <section class="section fade-in">
-        <h2 style="margin-bottom:24px;">Unique Features</h2>
+        <h2 style="margin-bottom:24px;">State-of-the-Art Features</h2>
         <div class="grid cols-3">
             <div class="card">
                 <div class="feature-icon">
@@ -115,7 +115,7 @@
                 <p>Request an emergency ambulance instantly with live staff dispatch tracking, GPS location sharing, and absolutely no login barriers.</p>
             </div>
 
-            <div class="card">
+        <div class="card">
                 <div class="feature-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -124,6 +124,43 @@
                 </div>
                 <h3>Comprehensive Notifications</h3>
                 <p>Stay informed with real-time, interactive notifications for appointment updates, live chat messages, lab results, and pharmacy orders.</p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </div>
+                <h3>Google Calendar Integration</h3>
+                <p>Link your Google Account via secure OAuth to automatically sync your HelloMed appointments directly to your primary Google Calendar with automated reminders.</p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <h3>Automated Financial Payout Engine</h3>
+                <p>A centralized financial engine that dynamically calculates Doctor commission cuts and Hospital profit shares instantly upon appointment completion.</p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h3>Comprehensive Role-Based Workflows</h3>
+                <p>End-to-end tailored experiences for Patients, Doctors, Pharmacists, Staff, and Admins to seamlessly collaborate on one unified digital platform.</p>
             </div>
         </div>
     </section>
@@ -142,7 +179,7 @@
         <div class="card" style="background:linear-gradient(135deg, var(--gradient-start), var(--gradient-end));color:white;text-align:center;padding:40px;">
             <h2 style="color:white;-webkit-text-fill-color:white;background:none;">Our Mission</h2>
             <p style="color:rgba(255,255,255,0.9);max-width:600px;margin:0 auto;font-size:1.05rem;line-height:1.8;">
-                To deliver seamless, transparent, and accessible healthcare through technology — bridging the gap between patients, doctors, and hospital operations in one unified digital platform.
+                To deliver seamless, transparent, and accessible healthcare through technology - bridging the gap between patients, doctors, and hospital operations in one unified digital platform.
             </p>
         </div>
     </section>

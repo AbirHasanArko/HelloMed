@@ -45,6 +45,11 @@ class ProfileController extends Controller
             $user->password = Hash::make($validated['password']);
         }
 
+        if ($user->hasGoogleLinked()) {
+            $user->allow_email_notification = $request->has('allow_email_notification');
+            $user->add_appointments_to_calendar = $request->has('add_appointments_to_calendar');
+        }
+
         $user->save();
 
         if ($user->role === 'doctor' && $request->hasFile('photo')) {

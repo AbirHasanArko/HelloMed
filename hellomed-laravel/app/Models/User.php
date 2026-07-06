@@ -23,17 +23,27 @@ class User extends Authenticatable
         'password',
         'role',
         'is_active',
+        'google_id',
+        'google_token',
+        'google_refresh_token',
+        'google_email',
+        'allow_email_notification',
+        'add_appointments_to_calendar',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
+        'google_token',
+        'google_refresh_token',
     ];
 
     protected $casts = [
         'email_verified_at' => 'datetime',
         'is_active' => 'boolean',
         'monthly_payment' => 'decimal:2',
+        'allow_email_notification' => 'boolean',
+        'add_appointments_to_calendar' => 'boolean',
     ];
 
     public function isAdmin(): bool
@@ -114,5 +124,10 @@ class User extends Authenticatable
     public function payouts(): HasMany
     {
         return $this->hasMany(EmployeePayout::class);
+    }
+
+    public function hasGoogleLinked(): bool
+    {
+        return !empty($this->google_id);
     }
 }

@@ -9,6 +9,7 @@ HelloMed primarily uses standard server-side rendering (SSR) via Laravel Blade t
 - [🔔 Notification Polling APIs](#-notification-polling-apis)
 - [💊 Medicine APIs](#-medicine-apis)
 - [🛒 Shopping Cart APIs](#-shopping-cart-apis)
+- [🔑 Google OAuth & Integration](#-google-oauth--integration)
 - [🔒 Security & Authentication](#-security--authentication)
 
 ## 🤖 AI Health Assistant APIs
@@ -295,6 +296,24 @@ Used by the frontend to asynchronously add, update, and remove medicines from th
   "item_count": 3
 }
 ```
+
+---
+
+## 🔑 Google OAuth & Integration
+
+Used to authenticate users and securely link their Google Accounts for Google Calendar sync capabilities.
+
+### 1. Redirect to Google Auth
+**Endpoint:** `GET /auth/google`  
+**Description:** Redirects the user to the Google OAuth consent screen to request `calendar.events` scope and `offline` access for the refresh token.
+
+### 2. Google Auth Callback
+**Endpoint:** `GET /auth/google/callback`  
+**Description:** The callback URL where Google sends the authorization code. The backend exchanges the code for a token and refresh token, linking the Google account to the logged-in user, or automatically logging in/registering a new patient account based on their email.
+
+### 3. Unlink Google Account
+**Endpoint:** `DELETE /auth/google/unlink`  
+**Description:** Detaches the Google Account tokens and email from the authenticated user, completely disabling Google Calendar sync and email notifications.
 
 ---
 

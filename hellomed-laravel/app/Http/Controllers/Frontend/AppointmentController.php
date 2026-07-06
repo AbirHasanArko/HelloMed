@@ -160,6 +160,20 @@ class AppointmentController extends Controller
             ));
         }
 
+        // Trigger Google Calendar integration
+        try {
+            $calendarService = app(\App\Services\GoogleCalendarService::class);
+            if ($request->user() && $request->user()->hasGoogleLinked() && $request->user()->add_appointments_to_calendar) {
+                $calendarService->createAppointmentEvent($request->user(), $appointment);
+            }
+
+            if ($appointment->doctor && $appointment->doctor->user && $appointment->doctor->user->hasGoogleLinked() && $appointment->doctor->user->add_appointments_to_calendar) {
+                $calendarService->createAppointmentEvent($appointment->doctor->user, $appointment);
+            }
+        } catch (\Exception $e) {
+            \Log::error('Calendar integration error: ' . $e->getMessage());
+        }
+
         return redirect()
             ->route('home')
             ->with('status', 'Appointment request submitted successfully.');

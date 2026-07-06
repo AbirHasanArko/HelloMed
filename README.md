@@ -78,6 +78,9 @@ Role-based notifications for Patients, Doctors, Pharmacists, Staff, and Admins. 
 ### 📄 Automated Prescriptions & Lab Results
 Doctors can digitally write structured prescriptions and request diagnostic tests directly from the consultation panel. The system automatically generates a formatted PDF prescription for the patient, while staff can securely process lab payments and upload diagnostic PDF results directly to the patient's portal for seamless digital delivery.
 
+### 📅 Google Calendar & OAuth Integration
+Seamless two-way integration with Google. Users can link their Google Accounts via secure OAuth to enable Single Sign-On (SSO). Once linked, both Patients and Doctors can opt-in to automatically sync their HelloMed appointments directly to their primary Google Calendar, complete with automated 24-hour and 1-hour email reminders handled natively by Google.
+
 ---
 
 ## 🧠 AI Integration Deep Dive

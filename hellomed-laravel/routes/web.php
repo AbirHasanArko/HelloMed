@@ -80,6 +80,10 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+    
+    // Google OAuth (Guest)
+    Route::get('/auth/google', [\App\Http\Controllers\GoogleAuthController::class, 'redirect'])->name('google.redirect');
+    Route::get('/auth/google/callback', [\App\Http\Controllers\GoogleAuthController::class, 'callback'])->name('google.callback');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
@@ -134,6 +138,10 @@ Route::middleware('auth')->group(function (): void {
         ->name('appointments.chat.read');
     Route::get('/diagnostic-services/{labTest}/download', LabTestDownloadController::class)
         ->name('diagnostic-services.download');
+
+    // Google OAuth (Auth/Link)
+    Route::get('/auth/google/link', [\App\Http\Controllers\GoogleAuthController::class, 'redirect'])->name('google.link');
+    Route::delete('/auth/google/unlink', [\App\Http\Controllers\GoogleAuthController::class, 'unlink'])->name('google.unlink');
 });
 
 // ── Analytics (doctors, staff, admin only) ─────────────────────────────────
