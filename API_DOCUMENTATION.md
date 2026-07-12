@@ -9,6 +9,7 @@ HelloMed primarily uses standard server-side rendering (SSR) via Laravel Blade t
 - [🔔 Notification Polling APIs](#-notification-polling-apis)
 - [💊 Medicine APIs](#-medicine-apis)
 - [🛒 Shopping Cart APIs](#-shopping-cart-apis)
+- [🗺️ Disease Outbreak APIs](#-disease-outbreak-apis)
 - [🔑 Google OAuth & Integration](#-google-oauth--integration)
 - [🔒 Security & Authentication](#-security--authentication)
 
@@ -294,6 +295,45 @@ Used by the frontend to asynchronously add, update, and remove medicines from th
   "success": true,
   "message": "Item removed",
   "item_count": 3
+}
+```
+
+---
+
+## 🗺️ Disease Outbreak APIs
+
+Used by the frontend Disease Map (`/disease-map`) to visualize real-time epidemiological data across Bangladesh's 64 districts.
+
+### 1. Fetch Disease Data
+**Endpoint:** `GET /api/disease-outbreak`  
+**Description:** Fetches country-level disease case counts from the WHO Global Health Observatory (GHO) API or Johns Hopkins (disease.sh), and models the district-level distribution using population density weighting. Caches results for 6 hours.
+
+#### Request Parameters (Query String)
+- `disease` *(string, optional, default: dengue)* — The disease identifier. Valid options: `dengue`, `cholera`, `tuberculosis`, `malaria`, `typhoid`, `covid19`.
+
+#### Success Response (`200 OK`)
+```json
+{
+  "disease": "covid19",
+  "label": "COVID-19",
+  "icon": "🦠",
+  "color": "#f97316",
+  "description": "COVID-19 cases in the last 365 days",
+  "unit": "cases",
+  "total": 89073,
+  "districts": [
+    {
+      "district": "Dhaka",
+      "division": "Dhaka",
+      "cases": 14608,
+      "share": 16.4,
+      "intensity": 1,
+      "severity": "critical"
+    }
+  ],
+  "source": "Johns Hopkins University (via disease.sh)",
+  "year": "2026",
+  "updated_at": "2026-07-13 04:37:50"
 }
 ```
 

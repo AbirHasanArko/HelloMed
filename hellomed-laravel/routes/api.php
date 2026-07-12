@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\DoctorScheduleController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Frontend\AiChatController;
+use App\Http\Controllers\Public\DiseaseOutbreakController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,6 +39,14 @@ Route::middleware('web')->group(function (): void {
      */
     Route::get('/medicines/search', [\App\Http\Controllers\Frontend\MedicineController::class, 'search'])
         ->name('api.medicines.search');
+
+    /**
+     * Disease outbreak heatmap data — public, cached.
+     *
+     * GET /api/disease-outbreak?disease=dengue
+     */
+    Route::get('/disease-outbreak', [DiseaseOutbreakController::class, 'apiData'])
+        ->name('api.disease-outbreak');
     
     // ── AI Health Assistant ────────────────────────────────────────────────────
     

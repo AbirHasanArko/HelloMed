@@ -1390,6 +1390,10 @@
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4"/><path d="M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><rect width="16" height="5" x="4" y="2" rx="1"/></svg>
                                     <div class="mega-dropdown-link-text"><span>Medicine Shop</span><span class="mega-dropdown-link-desc">Order medicines online</span></div>
                                 </a>
+                                <a href="{{ route('disease-map') }}" class="mega-dropdown-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <div class="mega-dropdown-link-text"><span>Disease Outbreak Map</span><span class="mega-dropdown-link-desc">Bangladesh district-level heatmap</span></div>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -1680,6 +1684,7 @@
                         <a href="{{ route('doctors.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg> Doctors for Appointments</a>
                         <a href="{{ route('available-tests.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v6l-2 3.5a1 1 0 0 0 .85 1.5h10.3A1 1 0 0 0 16 11.5L14 8V2"/><path d="M6 2h8M5 8h14"/></svg> Diagnostics Services</a>
                         <a href="{{ route('medicines.index') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4"/><path d="M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><rect width="16" height="5" x="4" y="2" rx="1"/></svg> Medicine Shop</a>
+                        <a href="{{ route('disease-map') }}" class="mobile-nav-sub-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Disease Outbreak Map</a>
                     </div>
                 </div>
 
@@ -1886,6 +1891,7 @@
                     <a href="{{ route('available-tests.index') }}" class="sf-link">Diagnostics &amp; Tests</a>
                     <a href="{{ route('medicines.index') }}" class="sf-link">Medicine Shop</a>
                     <a href="{{ route('ambulance.create') }}" class="sf-link sf-link-urgent">🚑 Request Ambulance</a>
+                    <a href="{{ route('disease-map') }}" class="sf-link">🗺️ Disease Outbreak Map</a>
                 </div>
 
                 {{-- Learn column (always visible) --}}

@@ -45,6 +45,7 @@ use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
 use App\Http\Controllers\Staff\ContactMessageController as StaffContactMessageController;
 use App\Http\Controllers\Staff\LabTestController as StaffLabTestController;
 use App\Http\Controllers\LabTestDownloadController;
+use App\Http\Controllers\Public\DiseaseOutbreakController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -72,6 +73,9 @@ Route::delete('/shop/cart/{medicine}', [MedicineCartController::class, 'remove']
 
 Route::get('/ambulance', [\App\Http\Controllers\Frontend\AmbulanceController::class, 'create'])->name('ambulance.create');
 Route::post('/ambulance', [\App\Http\Controllers\Frontend\AmbulanceController::class, 'store'])->name('ambulance.store');
+
+// Disease Outbreak Heatmap — public, no auth required
+Route::get('/disease-map', [DiseaseOutbreakController::class, 'index'])->name('disease-map');
 
 // Doctor schedule API — moved to routes/api.php
 
