@@ -1,0 +1,86 @@
+name: Docker Build & Smoke Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - 'docker-entrypoint.sh'
+      - 'nginx.conf'
+      - '.github/workflows/docker-test.yml'
+  workflow_dispatch: # allows manual trigger from GitHub UI
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker images
+        run: docker compose build --no-cache
+
+      - name: Start containers
+        run: docker compose up -d
+
+      - name: Wait for MySQL to be healthy
+        run: |
+          echo "Waiting for MySQL healthcheck..."
+          for i in $(seq 1 30); do
+            if docker inspect --format='{{.State.Health.Status}}' hellomed_db 2>/dev/null | grep -q "healthy"; then
+              echo "MySQL is healthy!"
+              break
+            fi
+            echo "  Attempt $i/30 — waiting..."
+            sleep 5
+          done
+
+      - name: Wait for app to initialize
+        run: |
+          echo "Waiting for PHP-FPM to start..."
+          sleep 30
+
+      - name: Check container status
+        run: |
+          echo "=== Container Status ==="
+          docker compose ps
+          echo ""
+          echo "=== App Logs ==="
+          docker compose logs app --tail=50
+          echo ""
+          echo "=== Web Logs ==="
+          docker compose logs web --tail=20
+
+      - name: Smoke test — HTTP response
+        run: |
+          echo "Testing HTTP response from localhost:8000..."
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000 || echo "000")
+          echo "HTTP Status Code: $HTTP_CODE"
+          if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "302" ]; then
+            echo "✅ SUCCESS: HelloMed is responding!"
+          else
+            echo "❌ FAIL: Got HTTP $HTTP_CODE instead of 200/302"
+            echo ""
+            echo "=== Full App Logs ==="
+            docker compose logs app
+            exit 1
+          fi
+
+      - name: Verify all containers are running
+        run: |
+          RUNNING=$(docker compose ps --format json | grep -c '"running"' || echo "0")
+          EXPECTED=4
+          echo "Running containers: $RUNNING / $EXPECTED"
+          if [ "$RUNNING" -lt "3" ]; then
+            echo "❌ FAIL: Not enough containers running"
+            docker compose ps
+            exit 1
+          fi
+          echo "✅ SUCCESS: All critical containers are running!"
+
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v
