@@ -1,5 +1,97 @@
 @extends('layouts.app')
 
+<style>
+    .article-body {
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--text);
+    }
+    .article-body h1,
+    .article-body h2,
+    .article-body h3,
+    .article-body h4,
+    .article-body h5,
+    .article-body h6 {
+        margin-top: 1.6em;
+        margin-bottom: 0.5em;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--text);
+    }
+    .article-body h2 { font-size: 1.45rem; }
+    .article-body h3 { font-size: 1.2rem; }
+    .article-body h4 { font-size: 1rem; }
+    .article-body p { margin-bottom: 0.9em; }
+    .article-body ul,
+    .article-body ol {
+        margin: 0.5em 0 1em 0;
+        padding-left: 1.8em;
+    }
+    .article-body ul { list-style-type: disc; }
+    .article-body ol { list-style-type: decimal; }
+    .article-body li { margin-bottom: 0.3em; }
+    .article-body blockquote {
+        border-left: 4px solid var(--primary);
+        padding: 12px 18px;
+        margin: 1.2em 0;
+        background: var(--surface-hover);
+        border-radius: 0 8px 8px 0;
+        font-style: italic;
+        color: var(--text-secondary);
+    }
+    .article-body pre,
+    .article-body .ql-syntax {
+        background: #1e1e2e;
+        color: #cdd6f4;
+        border-radius: 8px;
+        padding: 16px 20px;
+        overflow-x: auto;
+        font-family: 'Fira Code', 'Courier New', monospace;
+        font-size: 13.5px;
+        line-height: 1.7;
+        margin: 1em 0;
+        white-space: pre-wrap;
+    }
+    .article-body code {
+        background: var(--surface-hover);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Fira Code', 'Courier New', monospace;
+        font-size: 0.88em;
+        color: var(--primary);
+    }
+    .article-body a {
+        color: var(--primary);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .article-body a:hover { opacity: 0.8; }
+    .article-body img {
+        max-width: 100%;
+        border-radius: 10px;
+        margin: 0.8em 0;
+    }
+    .article-body strong { font-weight: 700; }
+    .article-body em { font-style: italic; }
+    .article-body u { text-decoration: underline; }
+    .article-body s { text-decoration: line-through; }
+    .article-body sub { vertical-align: sub; font-size: 0.8em; }
+    .article-body sup { vertical-align: super; font-size: 0.8em; }
+    .article-body .ql-align-center { text-align: center; }
+    .article-body .ql-align-right  { text-align: right; }
+    .article-body .ql-align-justify { text-align: justify; }
+    .article-body iframe {
+        max-width: 100%;
+        border-radius: 8px;
+        margin: 0.8em 0;
+    }
+    .article-body hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 1.5em 0;
+    }
+</style>
+
 @section('content')
     <section class="section fade-in">
         <div class="card" style="padding:0;overflow:hidden;">
@@ -35,7 +127,7 @@
 
     <section class="section fade-in">
         <div class="card">
-            <div style="font-size:15px;line-height:1.9;color:var(--text);">
+            <div class="article-body">
                 {!! $article->body !!}
             </div>
         </div>

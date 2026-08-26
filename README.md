@@ -7,7 +7,8 @@
   [![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
   [![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
   [![Ollama](https://img.shields.io/badge/AI-Ollama%20%2B%20Mistral-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com)
-  [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg?style=for-the-badge)](LICENSE)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+  [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.xxxxxxx.svg?style=for-the-badge)](https://doi.org/10.5281/zenodo.xxxxxxx)
 </div>
 
 <br/>
@@ -295,22 +296,77 @@ flowchart TD
 
 ## 🗄️ Database Schema & Relations
 
-The database is highly relational, utilizing Eloquent ORM. Below is a macro-level Entity-Relationship (ER) diagram representing core connections.
+The database is highly relational, utilizing Eloquent ORM. Below is the full ER diagram covering all tables and their relationships.
 
 ```mermaid
 erDiagram
-    USER ||--o| PATIENT_PROFILE : has
-    USER ||--o| DOCTOR : has
-    DEPARTMENT ||--o{ DOCTOR : employs
-    PATIENT_PROFILE ||--o{ APPOINTMENT : books
-    DOCTOR ||--o{ APPOINTMENT : attends
-    APPOINTMENT ||--o{ APPOINTMENT_PRESCRIPTION_ITEM : contains
-    APPOINTMENT ||--o{ LAB_TEST_REQUEST : requests
-    PATIENT_PROFILE ||--o{ MEDICINE_ORDER : places
-    MEDICINE_ORDER ||--o{ MEDICINE_ORDER_ITEM : contains
-    MEDICINE ||--o{ MEDICINE_ORDER_ITEM : included_in
-    USER ||--o{ ARTICLE : authors
-    ARTICLE_CATEGORY ||--o{ ARTICLE : categorizes
+    %% ── Core Identity ──
+    USERS ||--o| PATIENT_PROFILES : "has profile"
+    USERS ||--o| DOCTORS : "linked as doctor"
+    USERS ||--o{ SESSIONS : "authenticates via"
+
+    %% ── Departments & Services ──
+    DEPARTMENTS ||--o{ DOCTORS : employs
+    DEPARTMENTS ||--o{ SERVICES : offers
+    DOCTORS ||--o{ SERVICES : provides
+
+    %% ── Appointments ──
+    USERS ||--o{ APPOINTMENTS : books
+    DOCTORS ||--o{ APPOINTMENTS : attends
+    DEPARTMENTS ||--o{ APPOINTMENTS : hosts
+    SERVICES ||--o{ APPOINTMENTS : booked_as
+
+    %% ── Prescription ──
+    APPOINTMENTS ||--o{ APPOINTMENT_PRESCRIPTION_ITEMS : contains
+    APPOINTMENT_PRESCRIPTION_ITEMS }o--|| MEDICINES : references
+
+    %% ── Appointment Chat ──
+    APPOINTMENTS ||--o{ APPOINTMENT_CHAT_MESSAGES : has
+    USERS ||--o{ APPOINTMENT_CHAT_MESSAGES : sends
+
+    %% ── Payments ──
+    APPOINTMENTS ||--o{ PAYMENTS : paid_via
+    USERS ||--o{ PAYMENTS : made_by
+
+    %% ── Lab Tests ──
+    APPOINTMENTS ||--o{ LAB_TEST_REQUESTS : triggers
+    USERS ||--o{ LAB_TEST_REQUESTS : uploaded_by
+
+    %% ── Medicine Orders ──
+    USERS ||--o{ MEDICINE_ORDERS : places
+    MEDICINE_ORDERS ||--o{ MEDICINE_ORDER_ITEMS : contains
+    MEDICINES ||--o{ MEDICINE_ORDER_ITEMS : included_in
+
+    %% ── Articles & Knowledge ──
+    ARTICLE_CATEGORIES ||--o{ ARTICLES : categorizes
+    USERS ||--o{ ARTICLES : authors
+    ARTICLES ||--o{ ARTICLE_COMMENTS : receives
+    USERS ||--o{ ARTICLE_COMMENTS : writes
+
+    %% ── Doctor Reviews ──
+    DOCTORS ||--o{ DOCTOR_REVIEWS : receives
+    USERS ||--o{ DOCTOR_REVIEWS : submits
+
+    %% ── Q&A ──
+    USERS ||--o{ QNA_QUESTIONS : asks
+    QNA_QUESTIONS ||--o{ QNA_ANSWERS : has
+    USERS ||--o{ QNA_ANSWERS : provides
+
+    %% ── Ambulance ──
+    USERS ||--o{ AMBULANCE_REQUESTS : requests
+    USERS ||--o{ AMBULANCE_REQUESTS : handles
+
+    %% ── Financials & HR ──
+    USERS ||--o{ EMPLOYEE_PAYOUTS : receives
+
+    %% ── AI Assistant ──
+    USERS ||--o{ AI_CHAT_SESSIONS : has
+    USERS ||--o{ AI_CHAT_FEEDBACK : gives
+
+    %% ── System & Audit ──
+    USERS ||--o{ AUDIT_LOGS : performs
+    USERS ||--o{ NOTIFICATION_LOGS : notified_via
+    USERS ||--o{ CONTACT_MESSAGES : sends
 ```
 
 ---
@@ -492,7 +548,8 @@ HelloMed is continuously evolving. The following experimental, "astonishing" fea
 
 - **Detailed API Documentation**: Check out the [API_DOCUMENTATION.md](API_DOCUMENTATION.md) file for comprehensive details on the AI Health Assistant JSON endpoints, including exact Request/Response schemas and authentication methods.
 - **Web Routes**: All user-facing and backend SSR routes are organized logically in `routes/web.php` grouped by applied middleware.
-- **License**: See the [LICENSE](LICENSE) file for proprietary usage restrictions and guidelines.
+- **License**: See the [LICENSE](LICENSE) file for details. This project is open-source and licensed under the MIT License.
+- **Citation**: If you use this software in your research, please cite it using the metadata from `CITATION.cff`.
 
 ---
 

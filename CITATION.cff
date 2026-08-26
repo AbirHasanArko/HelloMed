@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "HelloMed: An Open-Source, AI-Integrated Hospital Management and Digital Health Platform"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Abir Hasan
+    family-names: Arko
+    email: abirhasanarko2004@gmail.com
+repository-code: "https://github.com/AbirHasanArko/HelloMed"
+url: "https://github.com/AbirHasanArko/HelloMed"
+abstract: >-
+  HelloMed is a comprehensive, open-source hospital management system and digital health platform. 
+  It features a privacy-first, local LLM-powered AI Health Assistant, disease outbreak mapping, 
+  an e-pharmacy with digital prescription verification, and a robust financial engine with multi-role access control.
+license: MIT
+version: 1.0.0
+date-released: "2026-08-05"

@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hellomed_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./hellomed-laravel:/var/www
+    depends_on:
+      - db
+    networks:
+      - hellomed_network
+
+  web:
+    image: nginx:alpine
+    container_name: hellomed_web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./hellomed-laravel:/var/www
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - hellomed_network
+
+  db:
+    image: mysql:8.0
+    container_name: hellomed_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-hellomed}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_USER: ${DB_USERNAME:-hellomed}
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - hellomed_network
+
+  ollama:
+    image: ollama/ollama
+    container_name: hellomed_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollamadata:/root/.ollama
+    networks:
+      - hellomed_network
+    # Note: To download the model, run: docker exec -it hellomed_ollama ollama pull mistral
+
+networks:
+  hellomed_network:
+    driver: bridge
+
+volumes:
+  dbdata:
+  ollamadata:
