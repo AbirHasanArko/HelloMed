@@ -29,6 +29,10 @@ done
 echo "Running database migrations..."
 php artisan migrate --force --seed
 
+# Trigger Mistral model download in the background via Ollama API
+echo "Triggering Mistral model download in Ollama (this will happen in the background)..."
+curl -s -X POST http://ollama:11434/api/pull -d '{"name": "mistral"}' > /dev/null &
+
 # Start PHP-FPM
 echo "Starting PHP-FPM..."
 exec php-fpm
