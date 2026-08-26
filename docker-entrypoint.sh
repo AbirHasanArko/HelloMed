@@ -1,38 +1,67 @@
 #!/bin/bash
+set -e
 
 # Ensure we are in the correct directory
 cd /var/www
 
-# Install composer dependencies
+# ── Install PHP dependencies ──────────────────────────────────
 echo "Installing composer dependencies..."
 composer install --no-interaction --prefer-dist --optimize-autoloader
 
-# Install NPM dependencies and build assets
+# ── Install NPM dependencies and build assets ────────────────
 echo "Building frontend assets..."
 npm install
 npm run build
 
-# Setup .env if it doesn't exist
+# ── Setup .env if it doesn't exist ────────────────────────────
 if [ ! -f ".env" ]; then
     echo "Creating .env file..."
     cp .env.example .env
+
+    # Override values for Docker networking
+    sed -i 's|DB_HOST=127.0.0.1|DB_HOST=db|g' .env
+    sed -i 's|DB_USERNAME=root|DB_USERNAME=hellomed|g' .env
+    sed -i 's|DB_PASSWORD=$|DB_PASSWORD=password|g' .env
+    sed -i 's|OLLAMA_HOST=http://localhost:11434|OLLAMA_HOST=http://ollama:11434|g' .env
+
     php artisan key:generate
 fi
 
-# Wait for MySQL to be ready
+# ── Wait for MySQL to be ready ────────────────────────────────
 echo "Waiting for database connection..."
-while ! php artisan db:monitor > /dev/null 2>&1; do
-    sleep 2
+MAX_RETRIES=30
+RETRY=0
+until mysqladmin ping -h db -uhellomed -ppassword --silent 2>/dev/null; do
+    RETRY=$((RETRY + 1))
+    if [ $RETRY -ge $MAX_RETRIES ]; then
+        echo "ERROR: Could not connect to database after $MAX_RETRIES attempts."
+        exit 1
+    fi
+    echo "  Database not ready yet... retrying ($RETRY/$MAX_RETRIES)"
+    sleep 3
 done
+echo "Database is ready!"
 
-# Run migrations and seed
+# ── Run migrations (seed only on first run) ───────────────────
 echo "Running database migrations..."
-php artisan migrate --force --seed
+if [ ! -f "/var/www/storage/.seeded" ]; then
+    php artisan migrate --force --seed
+    touch /var/www/storage/.seeded
+    echo "Database seeded for the first time."
+else
+    php artisan migrate --force
+    echo "Migrations applied (skipping seed — already done)."
+fi
 
-# Trigger Mistral model download in the background via Ollama API
-echo "Triggering Mistral model download in Ollama (this will happen in the background)..."
-curl -s -X POST http://ollama:11434/api/pull -d '{"name": "mistral"}' > /dev/null &
+# ── Link storage for uploads ─────────────────────────────────
+php artisan storage:link 2>/dev/null || true
 
-# Start PHP-FPM
-echo "Starting PHP-FPM..."
+# ── Trigger Mistral model download in Ollama (background) ────
+echo "Triggering Mistral model download in Ollama..."
+curl -s -X POST http://ollama:11434/api/pull -d '{"name": "mistral"}' > /dev/null 2>&1 &
+
+# ── Start PHP-FPM ────────────────────────────────────────────
+echo "============================================"
+echo "  HelloMed is ready at http://localhost:8000"
+echo "============================================"
 exec php-fpm

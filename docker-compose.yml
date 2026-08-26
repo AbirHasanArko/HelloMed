@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   app:
     build:
@@ -17,8 +15,10 @@ services:
       - DB_DATABASE=hellomed
       - DB_USERNAME=hellomed
       - DB_PASSWORD=password
+      - OLLAMA_HOST=http://ollama:11434
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - hellomed_network
 
@@ -41,14 +41,19 @@ services:
     container_name: hellomed_db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-hellomed}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-password}
-      MYSQL_USER: ${DB_USERNAME:-hellomed}
+      MYSQL_DATABASE: hellomed
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_PASSWORD: password
+      MYSQL_USER: hellomed
     ports:
       - "3306:3306"
     volumes:
       - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uhellomed", "-ppassword"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     networks:
       - hellomed_network
 
@@ -62,7 +67,6 @@ services:
       - ollamadata:/root/.ollama
     networks:
       - hellomed_network
-    # Note: To download the model, run: docker exec -it hellomed_ollama ollama pull mistral
 
 networks:
   hellomed_network:
