@@ -60,6 +60,11 @@ php artisan storage:link 2>/dev/null || true
 echo "Triggering Mistral model download in Ollama..."
 curl -s -X POST http://ollama:11434/api/pull -d '{"name": "mistral"}' > /dev/null 2>&1 &
 
+# ── Fix permissions for PHP-FPM workers ────────────────────────
+echo "Fixing permissions for storage and bootstrap/cache..."
+chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
+chmod -R 775 /var/www/storage /var/www/bootstrap/cache
+
 # ── Start PHP-FPM ────────────────────────────────────────────
 echo "============================================"
 echo "  HelloMed is ready at http://localhost:8000"
