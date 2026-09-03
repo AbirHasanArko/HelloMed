@@ -29,9 +29,9 @@ fi
 
 # ── Wait for MySQL to be ready ────────────────────────────────
 echo "Waiting for database connection..."
-MAX_RETRIES=30
+MAX_RETRIES=40
 RETRY=0
-until mysqladmin ping -h db -uhellomed -ppassword --silent 2>/dev/null; do
+until php -r "new PDO('mysql:host=db;port=3306;dbname=hellomed', 'root', 'password', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);" > /dev/null 2>&1; do
     RETRY=$((RETRY + 1))
     if [ $RETRY -ge $MAX_RETRIES ]; then
         echo "ERROR: Could not connect to database after $MAX_RETRIES attempts."
