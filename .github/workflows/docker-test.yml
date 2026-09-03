@@ -38,36 +38,26 @@ jobs:
             sleep 5
           done
 
-      - name: Wait for app to initialize
+      - name: Wait for app and smoke test (up to 10 minutes)
         run: |
-          echo "Waiting for PHP-FPM to start..."
-          sleep 30
-
-      - name: Check container status
-        run: |
-          echo "=== Container Status ==="
-          docker compose ps
+          echo "Waiting for HelloMed to finish initializing..."
+          echo "(This includes: composer install, npm install, npm run build, migrations, seeding)"
           echo ""
-          echo "=== App Logs ==="
-          docker compose logs app --tail=50
+          MAX_ATTEMPTS=40
+          for i in $(seq 1 $MAX_ATTEMPTS); do
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000 2>/dev/null || echo "000")
+            if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "302" ]; then
+              echo "✅ SUCCESS: HelloMed is responding! (HTTP $HTTP_CODE on attempt $i)"
+              exit 0
+            fi
+            echo "  Attempt $i/$MAX_ATTEMPTS — HTTP $HTTP_CODE — waiting 15s..."
+            sleep 15
+          done
+          echo "❌ FAIL: HelloMed did not respond after $MAX_ATTEMPTS attempts"
           echo ""
-          echo "=== Web Logs ==="
-          docker compose logs web --tail=20
-
-      - name: Smoke test — HTTP response
-        run: |
-          echo "Testing HTTP response from localhost:8000..."
-          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000 || echo "000")
-          echo "HTTP Status Code: $HTTP_CODE"
-          if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "302" ]; then
-            echo "✅ SUCCESS: HelloMed is responding!"
-          else
-            echo "❌ FAIL: Got HTTP $HTTP_CODE instead of 200/302"
-            echo ""
-            echo "=== Full App Logs ==="
-            docker compose logs app
-            exit 1
-          fi
+          echo "=== Full App Logs ==="
+          docker compose logs app
+          exit 1
 
       - name: Verify all containers are running
         run: |
